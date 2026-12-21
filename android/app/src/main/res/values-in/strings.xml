@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- 日本語・英語以外の端末: アプリ名はブランド名 (英字) で表示する -->
+    <string name="app_name">Kokyo Runner</string>
+    <string name="title_activity_main">Kokyo Runner</string>
+</resources>

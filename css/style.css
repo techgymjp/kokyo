@@ -175,3 +175,15 @@ body.banner .panel { top: calc(50% - 30px); max-height: calc(100vh - 76px); }
 a.store-link { margin: 0; }
 body.native .store-link { display: none; }
 /* web-only:end */
+
+/* 言語のメニュー (15 言語) */
+#langSel { font: inherit; color: #fff; background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 10px; padding: 6px 10px; max-width: 60vw; }
+#langSel option { color: #222; background: #fff; }
+/* 右から左に書く言語 (アラビア語): 画面の文章は右寄せ。プレイ中の表示 (HUD) の並びはそのままにして、文字だけ向きを合わせる */
+[dir="rtl"] .rules { text-align: right; padding-left: 0; padding-right: 20px; }
+[dir="rtl"] .panel.howtoPanel { text-align: right; }
+[dir="rtl"] #hud { direction: ltr; }
+[dir="rtl"] #hud #hNext, [dir="rtl"] #hud #hSide > div, [dir="rtl"] #hud #msg, [dir="rtl"] #hud .pop, [dir="rtl"] #hud #showName, [dir="rtl"] #hud .stam .lbl, [dir="rtl"] #hud #touch button, [dir="rtl"] #hud #insetFrame span { unicode-bidi: plaintext; }
+/* 長い言語でもはみ出さないように */
+#touch .right button { line-height: 1.1; padding: 0 4px; overflow-wrap: anywhere; }
+#showName { max-width: 92vw; overflow: hidden; text-overflow: ellipsis; }

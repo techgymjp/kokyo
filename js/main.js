@@ -1,16 +1,16 @@
 // 皇居ランナー: ロードバイクで皇居を一周 (二重橋前 → 大手門 → 竹橋 → 九段下 → 千鳥ヶ淵 → 半蔵門 → 三宅坂 → 桜田門 → 二重橋前)
 import * as THREE from '../vendor/three.module.min.js';
-import { Course, LANE_W } from './course.js?v=20261124064721';
-import { LANG, setLang, t, nm, applyStatic } from './i18n.js?v=20261124064721';
-import { ll } from './city.js?v=20261124064721';
-import { Terrain } from './terrain.js?v=20261124064721';
-import { createWorld } from './world.js?v=20261124064721';
-import { Crowd, Bike, CAR_TYPES, carGeometry, lightsGeometry, motoGeometry, carriageGeometry, runnerColors, walkerColors, samuraiColors, hikyakuColors } from './actors.js?v=20261124064721';
-import { Sfx, Bgm } from './audio.js?v=20261124064721';
-import { Chaser } from './oni.js?v=20261124064721';
-import { Fireworks } from './fireworks.js?v=20261124064721';
-import { WATER } from './water-data.js?v=20261124064721';
-import { ROADS } from './road-data.js?v=20261124064721';
+import { Course, LANE_W } from './course.js?v=20261221113459';
+import { LANG, LANGS, setLang, t, has, nm, applyStatic } from './i18n.js?v=20261221113459';
+import { ll } from './city.js?v=20261221113459';
+import { Terrain } from './terrain.js?v=20261221113459';
+import { createWorld } from './world.js?v=20261221113459';
+import { Crowd, Bike, CAR_TYPES, carGeometry, lightsGeometry, motoGeometry, carriageGeometry, runnerColors, walkerColors, samuraiColors, hikyakuColors } from './actors.js?v=20261221113459';
+import { Sfx, Bgm } from './audio.js?v=20261221113459';
+import { Chaser } from './oni.js?v=20261221113459';
+import { Fireworks } from './fireworks.js?v=20261221113459';
+import { WATER } from './water-data.js?v=20261221113459';
+import { ROADS } from './road-data.js?v=20261221113459';
 
 const $ = (id) => document.getElementById(id);
 const isTouch = matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
@@ -68,7 +68,6 @@ addEventListener('resize', () => {
 
 const loadMsg = (m) => { const e = $('loadMsg'); if (e) e.textContent = m; };
 applyStatic();
-if (LANG === 'en') document.title = 'Kokyo Runner';
 loadMsg(t('loadCourse'));
 const course = new Course();
 const terrain = new Terrain(course);
@@ -502,18 +501,9 @@ $('pauseBtn').onclick = () => togglePause();
 $('resumeBtn').onclick = () => withInterstitial(() => { if (game.state === 'pause') togglePause(); });
 $('quitBtn').onclick = () => withInterstitial(() => { $('pause').classList.add('hidden'); toTitle(); });
 $('muteBtn').onclick = () => toggleMute();
-// 遊び方 (タイトル画面の上に開く。中身は howto.html の今の言語の部分)
-let howtoLoaded = false;
-$('howtoBtn').onclick = async () => {
-  if (!howtoLoaded) {
-    try {
-      const html = await (await fetch('howto.html')).text();
-      const doc = new DOMParser().parseFromString(html, 'text/html');
-      const main = doc.querySelector(`main[data-lang="${LANG}"]`) || doc.querySelector('main');
-      $('howtoBody').innerHTML = main.innerHTML;
-      howtoLoaded = true;
-    } catch (e) { location.href = 'howto.html'; return; }
-  }
+// 遊び方 (タイトル画面の上に開く。中身は js/lang/<言語>.js の howtoHtml)
+$('howtoBtn').onclick = () => {
+  if (!$('howtoBody').innerHTML) $('howtoBody').innerHTML = t('howtoHtml') + (has('howtoStore') ? t('howtoStore') : '');
   $('title').classList.add('hidden');
   $('howto').classList.remove('hidden');
   $('howto').scrollTop = 0;
@@ -612,10 +602,13 @@ function resumeFromSnap() {
   if (!sfx.muted) bgm.start();
 }
 document.querySelectorAll('#tod button').forEach((b) => { b.onclick = () => setTod(b.dataset.v); });
-document.querySelectorAll('#langSel button').forEach((b) => {
-  b.classList.toggle('on', b.dataset.v === LANG);
-  b.onclick = () => { if (b.dataset.v !== LANG) { setLang(b.dataset.v); location.reload(); } };
-});
+// 言語のメニュー (15 言語。選ぶと読み込み直す)
+{
+  const sel = $('langSel');
+  for (const [v, name] of LANGS) { const o = document.createElement('option'); o.value = v; o.textContent = name; sel.appendChild(o); }
+  sel.value = LANG;
+  sel.onchange = () => { if (sel.value !== LANG) { setLang(sel.value); location.reload(); } };
+}
 $('nextBtn').onclick = () => { const i = STAGES.indexOf(tod); if (i < unlocked) { setTod(STAGES[i + 1]); startGame(); } };
 $('shareBtn').onclick = () => {
   const text = $('shareText').textContent;
