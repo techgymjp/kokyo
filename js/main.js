@@ -1,16 +1,16 @@
 // 皇居ランナー: ロードバイクで皇居を一周 (二重橋前 → 大手門 → 竹橋 → 九段下 → 千鳥ヶ淵 → 半蔵門 → 三宅坂 → 桜田門 → 二重橋前)
 import * as THREE from '../vendor/three.module.min.js';
-import { Course, LANE_W } from './course.js?v=20261221113459';
-import { LANG, LANGS, setLang, t, has, nm, applyStatic } from './i18n.js?v=20261221113459';
-import { ll } from './city.js?v=20261221113459';
-import { Terrain } from './terrain.js?v=20261221113459';
-import { createWorld } from './world.js?v=20261221113459';
-import { Crowd, Bike, CAR_TYPES, carGeometry, lightsGeometry, motoGeometry, carriageGeometry, runnerColors, walkerColors, samuraiColors, hikyakuColors } from './actors.js?v=20261221113459';
-import { Sfx, Bgm } from './audio.js?v=20261221113459';
-import { Chaser } from './oni.js?v=20261221113459';
-import { Fireworks } from './fireworks.js?v=20261221113459';
-import { WATER } from './water-data.js?v=20261221113459';
-import { ROADS } from './road-data.js?v=20261221113459';
+import { Course, LANE_W } from './course.js?v=20261225122513';
+import { LANG, LANGS, setLang, t, has, nm, applyStatic } from './i18n.js?v=20261225122513';
+import { ll } from './city.js?v=20261225122513';
+import { Terrain } from './terrain.js?v=20261225122513';
+import { createWorld } from './world.js?v=20261225122513';
+import { Crowd, Bike, CAR_TYPES, carGeometry, lightsGeometry, motoGeometry, carriageGeometry, runnerColors, walkerColors, samuraiColors, hikyakuColors } from './actors.js?v=20261225122513';
+import { Sfx, Bgm } from './audio.js?v=20261225122513';
+import { Chaser } from './oni.js?v=20261225122513';
+import { Fireworks } from './fireworks.js?v=20261225122513';
+import { WATER } from './water-data.js?v=20261225122513';
+import { ROADS } from './road-data.js?v=20261225122513';
 
 const $ = (id) => document.getElementById(id);
 const isTouch = matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
@@ -612,8 +612,8 @@ document.querySelectorAll('#tod button').forEach((b) => { b.onclick = () => setT
 $('nextBtn').onclick = () => { const i = STAGES.indexOf(tod); if (i < unlocked) { setTod(STAGES[i + 1]); startGame(); } };
 $('shareBtn').onclick = () => {
   const text = $('shareText').textContent;
-  const url = location.href.split('?')[0];
-  if (plugin('Share')) { plugin('Share').share({ text, url: 'https://techgymjp.github.io/kokyo/' }).catch(() => {}); return; }
+  const url = 'https://techgymjp.github.io/kokyo/'; // Web 版 (GitHub Pages)。アプリ・Web どちらからでもこの URL を共有する
+  if (plugin('Share')) { plugin('Share').share({ text, url }).catch(() => {}); return; }
   if (navigator.share) navigator.share({ text, url }).catch(() => {});
   else open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(url), '_blank');
 };
@@ -713,6 +713,7 @@ function finish(ok) {
     ? t('shareOk', { t: fmtTime(game.t), s: t('tod_' + tod), stars: '★'.repeat(stars), score })
     : t('shareNg', { km: (dist / 1000).toFixed(2), why: game.crashBy, s: t('tod_' + tod) });
   if (game.redoUsed) $('shareText').textContent += t('redoShare', { n: game.redoUsed });
+  $('shareText').textContent += ' #techgym'; // どの言語でも共有文の最後に付ける
   setTimeout(() => $('result').classList.remove('hidden'), ok ? 4200 : 1400);
 }
 

@@ -1,20 +1,20 @@
 // 15 言語。端末 (ブラウザ) の言語で自動で選び、タイトル画面の切り替えで変えられる (localStorage の kokyo.lang に保存)
 // 文言は js/lang/<言語>.js。足りない文言は英語 → 日本語の順に使う
-import ja from './lang/ja.js?v=20261221113459';
-import en from './lang/en.js?v=20261221113459';
-import es from './lang/es.js?v=20261221113459';
-import pt from './lang/pt.js?v=20261221113459';
-import de from './lang/de.js?v=20261221113459';
-import fr from './lang/fr.js?v=20261221113459';
-import it from './lang/it.js?v=20261221113459';
-import ko from './lang/ko.js?v=20261221113459';
-import zhTW from './lang/zh-tw.js?v=20261221113459';
-import id from './lang/id.js?v=20261221113459';
-import ru from './lang/ru.js?v=20261221113459';
-import vi from './lang/vi.js?v=20261221113459';
-import tr from './lang/tr.js?v=20261221113459';
-import th from './lang/th.js?v=20261221113459';
-import ar from './lang/ar.js?v=20261221113459';
+import ja from './lang/ja.js?v=20261225122513';
+import en from './lang/en.js?v=20261225122513';
+import es from './lang/es.js?v=20261225122513';
+import pt from './lang/pt.js?v=20261225122513';
+import de from './lang/de.js?v=20261225122513';
+import fr from './lang/fr.js?v=20261225122513';
+import it from './lang/it.js?v=20261225122513';
+import ko from './lang/ko.js?v=20261225122513';
+import zhTW from './lang/zh-tw.js?v=20261225122513';
+import id from './lang/id.js?v=20261225122513';
+import ru from './lang/ru.js?v=20261225122513';
+import vi from './lang/vi.js?v=20261225122513';
+import tr from './lang/tr.js?v=20261225122513';
+import th from './lang/th.js?v=20261225122513';
+import ar from './lang/ar.js?v=20261225122513';
 
 const D = { ja, en, es, pt, de, fr, it, ko, 'zh-TW': zhTW, id, ru, vi, tr, th, ar };
 // タイトル画面の言語メニュー (その言語での名前)
